@@ -78,7 +78,7 @@ Let's suppose that a publisher sends this instance of __sensor_msgs::JointState_
 ```
 
 On the subscriber side we want to read this data but we don't know at compilation
-time that it is a `sensor_msgs::Imu`.
+time that it is a `sensor_msgs::JointState`.
 To solve this problem we need the support of an usefull but not well know class:
 [topic_tools::ShapeShifter](http://docs.ros.org/diamondback/api/topic_tools/html/classtopic__tools_1_1ShapeShifter.html)
 
@@ -88,7 +88,7 @@ void DataStreamROS::topicCallback(const topic_tools::ShapeShifter::ConstPtr& msg
 {
     using namespace RosIntrospection;
 
-    // reuse if already parsed.
+    // Declared "static" because we want to reuse ROSTypeList if possible.
     static std::map<std::string, ROSTypeList> registered_types;
 
     auto& datatype_name = msg->getDataType();
