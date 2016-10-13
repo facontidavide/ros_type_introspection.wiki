@@ -2,7 +2,7 @@
 
 The next thing to understand is the 
 [deserializer](../tree/master/include/ros_type_introspection/deserializer.hpp).
-Once the schema is available in the form of a 'RosIntrospection::ROSTypeList` we are
+Once the schema is available in the form of a `RosIntrospection::ROSTypeList` we are
 able to take a raw message and extract valuable information from that.
 
 We don't have the support of the C++ typesystem, which was provided by the 
