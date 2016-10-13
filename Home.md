@@ -21,11 +21,11 @@ stored in `ros::message_traits::Definition`.
 
 - __Deserializer__:using the schema built by the parsed, it can extract the 
 actual values from a raw message. 
-[[More details here|The-Deserializer]] 
+[[Read more.|The-Deserializer]] 
 
 - __Renamer__: last but not least, the library offers as well an easy way to 
 remap/rename the data using a simple set of rules. This can be very handy in multiple
-scenarios that are very common in ROS. [[Read the examples.|The-Renamer]] 
+scenarios that are very common in ROS. [[Read more.|The-Renamer]] 
 
 This library is particularly useful to extract data from two type-erasing classes 
 provided by ROS itself:
