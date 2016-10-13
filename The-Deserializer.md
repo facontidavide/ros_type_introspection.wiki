@@ -1,4 +1,3 @@
-# The deserializer
 ### Or... "Reverse engineering of boost::serialization"
 
 The next thing to understand is the 
