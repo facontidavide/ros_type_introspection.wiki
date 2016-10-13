@@ -15,11 +15,11 @@ Let's pretend this is not a problem.
 
 What does really bother me from the point of view of __ros_type_introspection__
 is that its output is order-dependant, while the Key-Value approach in ROS
-is orther-independant.
+is order-independent.
 
-Let's take a look to an example similar to the one we saw in [the deserializer|The-Deserializer]:
+Let's take a look to an example similar to the one in [the deserializer|The-Deserializer]:
 
-What if the order of the identifiers is shuffled in the next message?
+What would happen if the order of the identifiers is shuffled in the following message?
 
 What if another message contains only the a single JointState with __JointState.name.0 = second_joint__?
 
@@ -48,17 +48,16 @@ JointState.header.frame_id >> base_frame
 JointState.position.0 >> 13
 JointState.velocity.0 >> 23
 JointState.effort.0 >> 33
-JointState.name.0 >> second_joint
-
+JointState.name.0 >> second_joint 
 ```
 
-If you have ever tried to make any sense of type such as [tf](http://wiki.ros.org/tf)
-or [tf2](http://wiki.ros.org/tf2) in __rqt_plot__, you know what I am talking about.
+If you have ever tried to visualize a [tf](http://wiki.ros.org/tf)
+or [tf2](http://wiki.ros.org/tf2) message in __rqt_plot__, you know what I am talking about.
 
-The order in the array become completely irrelevant and data from different 
-Transformation Frames will get mixed together.
+The order in the array becomes completely irrelevant and data from different 
+Transformation Frames will be mixed together.
 
-What I ideally want in the JointState example is:
+What we ideally want in the JointState example is:
 
 ```
 // first message
@@ -94,32 +93,18 @@ This can be achieved using the function:
                           ROSTypeFlat* container);                      
 ```   
 
-where
-```c++
-  typedef struct {
-      std::vector<SString> pattern;
-      std::vector<SString> alias;
-      std::vector<SString> substitution;
-  } SubstitutionRule;                        
-```                        
-
-This funtion will use a set of rule to fill the vector 
+This function will use a set of rules to fill the vector 
 __ROSTypeFlat::renamed_value__ using the data contained in __ROSTypeFlat::value__
 and __ROSTypeFlat::name_id__.
 
-
 The rules used to perform the remapping in the JointState example are:
-
 
 ```c++
     std::vector<SubstitutionRule> rules;
 
-    rules.push_back( 
-             SubstitutionRule( "position.#", "name.#", "#.position" ));
-    rules.push_back( 
-             SubstitutionRule( "velocity.#", "name.#", "#.velocity" ));  
-    rules.push_back( 
-             SubstitutionRule( "effort.#", "name.#", "#.effort" ));
+    rules.push_back( SubstitutionRule( "position.#", "name.#", "#.position" ));
+    rules.push_back( SubstitutionRule( "velocity.#", "name.#", "#.velocity" ));  
+    rules.push_back( SubstitutionRule( "effort.#", "name.#", "#.effort" ));
 ```
 
 
