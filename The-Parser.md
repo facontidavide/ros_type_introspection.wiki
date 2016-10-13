@@ -1,4 +1,3 @@
-#The parser
 ### Or..."Thank you gencpp for storing everything I need"
 In most cases we have access to the Ros Message Type Definition.
 Luckily for us this string contains __all__ the information we need to know how to deserialize 
