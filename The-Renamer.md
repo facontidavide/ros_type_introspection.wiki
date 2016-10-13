@@ -100,11 +100,11 @@ and __ROSTypeFlat::name_id__.
 The rules used to perform the remapping in the JointState example are:
 
 ```c++
-    std::vector<SubstitutionRule> rules;
+std::vector<SubstitutionRule> rules;
 
-    rules.push_back( SubstitutionRule( "position.#", "name.#", "#.position" ));
-    rules.push_back( SubstitutionRule( "velocity.#", "name.#", "#.velocity" ));  
-    rules.push_back( SubstitutionRule( "effort.#", "name.#", "#.effort" ));
+rules.push_back( SubstitutionRule( "position.#", "name.#", "#.position" ));
+rules.push_back( SubstitutionRule( "velocity.#", "name.#", "#.velocity" ));  
+rules.push_back( SubstitutionRule( "effort.#", "name.#", "#.effort" ));
 ```
 
 
