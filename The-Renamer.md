@@ -94,8 +94,10 @@ This can be achieved using the function:
 ```   
 
 This function will use a set of rules to fill the vector 
-__ROSTypeFlat::renamed_value__ using the data contained in __ROSTypeFlat::value__
-and __ROSTypeFlat::name_id__.
+__ROSTypeFlat::renamed_value__ using the data contained in:
+- __ROSTypeFlat::value__
+and 
+- __ROSTypeFlat::name__.
 
 The rules used to perform the remapping in the JointState example are:
 
