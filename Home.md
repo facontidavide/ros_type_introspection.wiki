@@ -52,8 +52,8 @@ This approach provides strong and type-safe contracts between the producer and t
 of the message and, additionally, is needed to implements a fast 
 serialization / deserialization mechanism.
 
-The only "problem" is that is very few use cases ( for instance if you want to build
-a plugin to [load ROS bags from MATLAB](https://github.com/bcharrow/matlab_rosbag)) 
-you don't know in advance which ROS Messages will
-be stored in your bag. Therefore you can not include those generated header files.
+The only "problem" is that in very few use cases (for instance if you want to build
+a plugin to [load ROS bags in MATLAB](https://github.com/bcharrow/matlab_rosbag)) 
+you don't know in advance which ROS Messages you will need to read. 
+Therefore, you won't be able to include the necessary header files.
 
