@@ -25,7 +25,7 @@ actual values from a raw message.
 
 - __Renamer__: last but not least, the library offers as well an easy way to 
 remap/rename the data using a simple set of rules. This can be very handy in multiple
-scenarios that are very common in ROS. [Read the examples.]() 
+scenarios that are very common in ROS. [[Read the examples.|The-Deserializer]] 
 
 This library is particularly useful to extract data from two type-erasing classes 
 provided by ROS itself:
