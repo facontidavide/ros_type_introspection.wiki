@@ -65,24 +65,22 @@ JointState.header.seq >> 1234
 JointState.header.stamp >> 2000.00
 JointState.header.frame_id >> base_frame
 
-JointState.first_joint.position >> 11
-JointState.first_joint.velocity >> 21
-JointState.first_joint.effort >> 31
+JointState.first_joint.pos >> 11
+JointState.first_joint.vel >> 21
+JointState.first_joint.eff >> 31
 
-JointState.second_joint.position >> 12
-JointState.second_joint.velocity >> 22
-JointState.second_joint.effort >> 32
-
-
+JointState.second_joint.pos >> 12
+JointState.second_joint.vel >> 22
+JointState.second_joint.eff >> 32
 
 //second message
 JointState.header.seq >> 1235
 JointState.header.stamp >> 2001.00
 JointState.header.frame_id >> base_frame
 
-JointState.second_joint.position >> 13
-JointState.second_joint.velocity >> 23
-JointState.second_joint.effort >> 33
+JointState.second_joint.pos >> 13
+JointState.second_joint.vel >> 23
+JointState.second_joint.eff >> 33
 
 ```
 
@@ -104,9 +102,28 @@ The rules used to perform the remapping in the JointState example are:
 ```c++
 std::vector<SubstitutionRule> rules;
 
-rules.push_back( SubstitutionRule( "position.#", "name.#", "#.position" ));
-rules.push_back( SubstitutionRule( "velocity.#", "name.#", "#.velocity" ));  
-rules.push_back( SubstitutionRule( "effort.#", "name.#", "#.effort" ));
+rules.push_back( SubstitutionRule( "position.#", "name.#", "@.pos" ));
+rules.push_back( SubstitutionRule( "velocity.#", "name.#", "@.vel" ));  
+rules.push_back( SubstitutionRule( "effort.#", "name.#", "@.eff" ));
 ```
+This rules are pretty easy to use once they are understood. For instance, let's consider the following example: 
+    
+      the rule   `SubstitutionRule( "position.#", "name.#", "@.pos" )`
+      is using   `JointState.name.0 = first_joint`
+      to convert `JointState.position.0 = 11`
+      into       `JointState.first_joint.pos = 11`
+
+
+1. The first argument, __"position.#"__, means: _"find any element in `ROSTypeFlat::value` which contains the pattern [position.#] where __#__ is a number"_. 
+
+    JointState.__position.0__ = 11
+
+2. The second argument, __"name.#"__, means: _"find the element in `ROSTypeFlat::name` which contains the pattern [name.#] where __#__ is the __same__ number found in the previous pattern"_. 
+
+    JointState.__name.0__ = first_joint
+
+3. The third argument, __"@.pos"__, means: _"substitute the pattern found in 1. with this string, where the symbol __@__ represent the name found in 2. The final result is therefore:
+
+    JointState.__first_joint.pos__ = 11
 
 
