@@ -106,7 +106,7 @@ rules.push_back( SubstitutionRule( "position.#", "name.#", "@.pos" ));
 rules.push_back( SubstitutionRule( "velocity.#", "name.#", "@.vel" ));  
 rules.push_back( SubstitutionRule( "effort.#", "name.#", "@.eff" ));
 ```
-This rules are pretty easy to use once they are understood. For instance, let's consider the following example: 
+These rules are pretty easy to use once they are understood. For instance, let's consider the following example: 
     
       the rule   `SubstitutionRule( "position.#", "name.#", "@.pos" )`
       is using   `JointState.name.0 = first_joint`
