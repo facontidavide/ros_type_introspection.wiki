@@ -114,15 +114,15 @@ These rules are pretty easy to use once they are understood. For instance, let's
       into       `JointState.first_joint.pos = 11`
 
 
-1. The first argument, __"position.#"__, means: _"find any element in `ROSTypeFlat::value` which contains the pattern [position.#] where __#__ is a number"_. 
+1. The first argument, __"position.#"__, means: "find any element in `ROSTypeFlat::value` which contains the pattern [position.#] where __#__ is a number". 
 
     JointState.__position.0__ = 11
 
-2. The second argument, __"name.#"__, means: _"find the element in `ROSTypeFlat::name` which contains the pattern [name.#] where __#__ is the __same__ number found in the previous pattern"_. 
+2. The second argument, __"name.#"__, means: "find the element in `ROSTypeFlat::name` which contains the pattern [name.#] where __#__ is the __same__ number found in the previous pattern". 
 
     JointState.__name.0__ = first_joint
 
-3. The third argument, __"@.pos"__, means: _"substitute the pattern found in 1. with this string, where the symbol __@__ represent the name found in 2. The final result is therefore:
+3. The third argument, __"@.pos"__, means: "substitute the pattern found in 1. with this string, where the symbol __@__ represents the name found in 2". The final result is therefore:
 
     JointState.__first_joint.pos__ = 11
 
